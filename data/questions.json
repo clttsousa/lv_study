@@ -1,0 +1,3326 @@
+[
+  {
+    "topic": "Backbone",
+    "prompt": "Em um ISP, qual é o objetivo principal do backbone/core?",
+    "options": [
+      "Aplicar políticas por cliente em cada roteador do core",
+      "Transportar tráfego com alta capacidade e alta disponibilidade, mantendo o core simples",
+      "Substituir a borda de Internet (upstreams/IX)",
+      "Eliminar a necessidade de IGP (OSPF/IS-IS)"
+    ],
+    "correctIndex": 1,
+    "explanation": "O core deve ser simples e resiliente, focado em transporte. Políticas e serviços ficam na borda/PE.",
+    "difficulty": "easy",
+    "tags": [
+      "design"
+    ]
+  },
+  {
+    "topic": "Backbone",
+    "prompt": "Qual prática é mais comum em backbones para conectividade interna?",
+    "options": [
+      "Apenas rotas estáticas",
+      "IGP (OSPF/IS-IS) para loopbacks e links internos",
+      "eBGP full-mesh entre todos os roteadores internos",
+      "Evitar loopbacks"
+    ],
+    "correctIndex": 1,
+    "explanation": "IGPs escalam bem para conectividade interna; loopbacks são essenciais para estabilidade de sessões e serviços.",
+    "difficulty": "easy",
+    "tags": [
+      "igp"
+    ]
+  },
+  {
+    "topic": "Backbone",
+    "prompt": "Por que usar loopback como endereço de roteador (router-id/peering) é uma boa prática?",
+    "options": [
+      "Porque reduz o número de rotas",
+      "Porque a loopback continua alcançável mesmo se um link físico cair (com redundância)",
+      "Porque melhora a potência óptica",
+      "Porque elimina necessidade de ACL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Loopbacks permitem que sessões usem um endereço estável, desde que a rede tenha caminhos redundantes.",
+    "difficulty": "easy",
+    "tags": [
+      "loopback"
+    ]
+  },
+  {
+    "topic": "Backbone",
+    "prompt": "Convergência rápida em backbone normalmente depende principalmente de:",
+    "options": [
+      "DNS e cache",
+      "Redundância física + IGP bem ajustado + links estáveis",
+      "Somente aumento de banda",
+      "Somente QoS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Convergência é função de topologia, estabilidade física e protocolo de roteamento interno bem configurado.",
+    "difficulty": "easy",
+    "tags": [
+      "convergencia"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Qual componente é responsável por mapear IP→MAC em IPv4 em uma LAN?",
+    "options": [
+      "DNS",
+      "ARP",
+      "ICMP",
+      "BGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "ARP resolve endereços IPv4 para endereços MAC no mesmo domínio L2.",
+    "difficulty": "easy",
+    "tags": [
+      "arp"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Se ping pequeno funciona mas ping grande com DF falha, a suspeita mais comum é:",
+    "options": [
+      "DNS errado",
+      "MTU/PMTUD (ICMP bloqueado ou caminho com MTU menor)",
+      "BGP down",
+      "Clock drift"
+    ],
+    "correctIndex": 1,
+    "explanation": "Falhas apenas com pacotes grandes frequentemente indicam MTU/fragmentação/PMTUD.",
+    "difficulty": "medium",
+    "tags": [
+      "mtu",
+      "pmtud"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "O que o TTL (IPv4) / Hop Limit (IPv6) ajuda a prevenir?",
+    "options": [
+      "Ataques de força bruta",
+      "Loops de roteamento eternos",
+      "ARP spoofing",
+      "Fragmentação"
+    ],
+    "correctIndex": 1,
+    "explanation": "TTL/Hop Limit limita a vida do pacote e evita loops infinitos.",
+    "difficulty": "easy",
+    "tags": [
+      "ttl"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Qual mensagem ICMP é crítica para Path MTU Discovery (PMTUD) em IPv4?",
+    "options": [
+      "Echo Reply",
+      "Destination Unreachable — Fragmentation Needed",
+      "Time Exceeded",
+      "Redirect"
+    ],
+    "correctIndex": 1,
+    "explanation": "PMTUD depende de 'Fragmentation Needed' para ajustar o tamanho sem fragmentar.",
+    "difficulty": "hard",
+    "tags": [
+      "pmtud",
+      "icmp"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Em troubleshooting, traceroute funciona principalmente porque:",
+    "options": [
+      "Envia ARP broadcast",
+      "Explora TTL/Time Exceeded em cada salto",
+      "Usa TCP handshake completo",
+      "Usa BGP communities"
+    ],
+    "correctIndex": 1,
+    "explanation": "Traceroute incrementa TTL e observa ICMP Time Exceeded (ou respostas TCP/UDP) por salto.",
+    "difficulty": "medium",
+    "tags": [
+      "traceroute"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Em uma porta configurada como access, normalmente trafega:",
+    "options": [
+      "Várias VLANs tagueadas",
+      "Uma VLAN sem tag (untagged)",
+      "Somente tráfego MPLS",
+      "Somente IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Access porta recebe/envia quadros sem tag e associa à VLAN configurada.",
+    "difficulty": "easy",
+    "tags": [
+      "vlan"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "O principal objetivo do STP/RSTP é:",
+    "options": [
+      "Aumentar MTU",
+      "Evitar loops de camada 2",
+      "Criptografar tráfego",
+      "Substituir roteamento"
+    ],
+    "correctIndex": 1,
+    "explanation": "STP evita loops L2 bloqueando portas redundantes em topologias com redundância.",
+    "difficulty": "easy",
+    "tags": [
+      "stp"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Um sintoma clássico de loop de camada 2 é:",
+    "options": [
+      "Baixa latência e CPU ociosa",
+      "Tempestade broadcast e alta CPU em switches",
+      "BGP best path mudando",
+      "RX óptico alto"
+    ],
+    "correctIndex": 1,
+    "explanation": "Loops geram tempestade broadcast e saturação/CPU alta.",
+    "difficulty": "easy",
+    "tags": [
+      "loop"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "MAC flapping geralmente indica:",
+    "options": [
+      "DNS lento",
+      "O mesmo MAC sendo visto em portas diferentes (loop/migração)",
+      "ICMP bloqueado",
+      "MTU baixa"
+    ],
+    "correctIndex": 1,
+    "explanation": "MAC flapping costuma ocorrer em loops ou migração rápida de host/port-channel inconsistente.",
+    "difficulty": "medium",
+    "tags": [
+      "mac"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Em trunk 802.1Q, o que é 'native VLAN'?",
+    "options": [
+      "VLAN criptografada",
+      "VLAN sem tag no trunk",
+      "VLAN com maior prioridade",
+      "VLAN de VRF"
+    ],
+    "correctIndex": 1,
+    "explanation": "A native VLAN é enviada/recebida sem tag em muitos vendors; requer cuidado para evitar mismatch.",
+    "difficulty": "medium",
+    "tags": [
+      "trunk"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "OSPF é classificado como:",
+    "options": [
+      "EGP",
+      "IGP",
+      "Protocolo de camada 2",
+      "Protocolo de aplicação"
+    ],
+    "correctIndex": 1,
+    "explanation": "OSPF é um IGP link-state.",
+    "difficulty": "easy",
+    "tags": [
+      "igp"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual estado OSPF normalmente aparece entre vizinhos não-DR em rede broadcast quando tudo está ok?",
+    "options": [
+      "Full",
+      "2-Way",
+      "Loading",
+      "Down"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em rede broadcast, não-DR podem ficar em 2-Way entre si; Full ocorre com DR/BDR.",
+    "difficulty": "medium",
+    "tags": [
+      "dr",
+      "bdr"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Ficar preso em ExStart/Exchange frequentemente indica:",
+    "options": [
+      "DNS errado",
+      "Mismatch de MTU ou problema de troca de DB",
+      "Comunidade BGP incorreta",
+      "Split-horizon"
+    ],
+    "correctIndex": 1,
+    "explanation": "ExStart/Exchange envolve negociação e troca de DB; MTU mismatch é causa comum.",
+    "difficulty": "hard",
+    "tags": [
+      "mtu",
+      "dbd"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "O que define a métrica de OSPF (na maioria dos vendors)?",
+    "options": [
+      "Número de AS",
+      "Custo (cost) tipicamente derivado de banda",
+      "MED",
+      "RTT"
+    ],
+    "correctIndex": 1,
+    "explanation": "OSPF usa custo; por padrão é função da banda de referência e velocidade do link.",
+    "difficulty": "easy",
+    "tags": [
+      "cost"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual LSA descreve rotas externas redistribuídas para OSPF (tipo comum)?",
+    "options": [
+      "Type 1",
+      "Type 2",
+      "Type 5",
+      "Type 9"
+    ],
+    "correctIndex": 2,
+    "explanation": "LSA Tipo 5 (AS-External) anuncia rotas externas (exceto em áreas stub/NSSA).",
+    "difficulty": "hard",
+    "tags": [
+      "lsa"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "No MPLS, qual elemento normalmente faz swap de labels no core?",
+    "options": [
+      "CE",
+      "P (LSR)",
+      "DNS",
+      "NAT"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roteadores P/LSR no core fazem swap de labels para encaminhar.",
+    "difficulty": "easy",
+    "tags": [
+      "lsr"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "PHP (Penultimate Hop Popping) significa:",
+    "options": [
+      "O primeiro roteador remove o label",
+      "O penúltimo salto remove o label de transporte",
+      "O CE remove o label VPN",
+      "Remove o IP header"
+    ],
+    "correctIndex": 1,
+    "explanation": "No PHP, o penúltimo roteador remove o label externo antes de chegar ao egress.",
+    "difficulty": "medium",
+    "tags": [
+      "php"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Em MPLS clássico com LDP, o caminho do LSP normalmente segue:",
+    "options": [
+      "A política de BGP communities",
+      "A rota IGP até o loopback do egress",
+      "Somente links com menor perda óptica",
+      "Somente links Ethernet"
+    ],
+    "correctIndex": 1,
+    "explanation": "LDP distribui labels; o IGP determina o caminho até o loopback.",
+    "difficulty": "medium",
+    "tags": [
+      "ldp",
+      "igp"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Qual requisito básico para MPLS/LDP funcionar de forma estável entre P/PE?",
+    "options": [
+      "DNS reverso",
+      "Conectividade IGP estável entre loopbacks",
+      "NAT em todas as interfaces",
+      "VLAN nativa igual em todo lugar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sem IGP estável entre loopbacks, labels e LSPs oscilam.",
+    "difficulty": "easy",
+    "tags": [
+      "loopback"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "MPLS opera entre as camadas:",
+    "options": [
+      "L1 e L2",
+      "L2 e L3 (rótulos entre enlace e IP)",
+      "L4 e L5",
+      "Somente L7"
+    ],
+    "correctIndex": 1,
+    "explanation": "MPLS é frequentemente descrito como 'camada 2.5'.",
+    "difficulty": "easy",
+    "tags": [
+      "camada2.5"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em L3VPN, o que garante unicidade de prefixos iguais entre clientes diferentes?",
+    "options": [
+      "LOCAL_PREF",
+      "RD (Route Distinguisher)",
+      "MTU",
+      "STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "RD cria o endereço VPNv4/v6 único mesmo com prefixos iguais.",
+    "difficulty": "medium",
+    "tags": [
+      "rd"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em L3VPN, RT (Route Target) é usado para:",
+    "options": [
+      "Selecionar DR/BDR",
+      "Controlar import/export de rotas entre VRFs",
+      "Definir custo OSPF",
+      "Trocar labels LDP"
+    ],
+    "correctIndex": 1,
+    "explanation": "RTs são comunidades BGP usadas para política de import/export de VPN routes.",
+    "difficulty": "medium",
+    "tags": [
+      "rt"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em uma pilha MPLS típica de L3VPN, geralmente existem:",
+    "options": [
+      "0 labels",
+      "1 label",
+      "2 labels (transporte + VPN)",
+      "3 labels sempre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Normalmente há um label de transporte (LDP/RSVP) e um label VPN/VRF.",
+    "difficulty": "easy",
+    "tags": [
+      "labelstack"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Se uma rota aparece no MP-BGP mas não entra na VRF de destino, a causa mais provável é:",
+    "options": [
+      "AS_PATH grande",
+      "RT import/export incorreto",
+      "TTL baixo",
+      "ARP cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Falha de RT (ou política) impede import para a VRF.",
+    "difficulty": "medium",
+    "tags": [
+      "rt",
+      "vrf"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Qual plano de controle é tipicamente usado para trocar rotas VPNv4 entre PEs em L3VPN?",
+    "options": [
+      "OSPF",
+      "MP-BGP",
+      "STP",
+      "LLDP"
+    ],
+    "correctIndex": 1,
+    "explanation": "MP-BGP carrega NLRI VPNv4/v6 entre PEs.",
+    "difficulty": "easy",
+    "tags": [
+      "mpbgp"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "BGP é geralmente descrito como um protocolo de:",
+    "options": [
+      "Link-state",
+      "Distance-vector clássico",
+      "Path-vector",
+      "Camada 2"
+    ],
+    "correctIndex": 2,
+    "explanation": "BGP é path-vector: carrega AS_PATH e política.",
+    "difficulty": "easy",
+    "tags": [
+      "path-vector"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Qual atributo BGP é normalmente usado dentro de um AS para preferir um upstream?",
+    "options": [
+      "MED",
+      "LOCAL_PREF",
+      "ORIGIN",
+      "NEXT_HOP"
+    ],
+    "correctIndex": 1,
+    "explanation": "LOCAL_PREF é interno ao AS e é preferido quanto maior.",
+    "difficulty": "easy",
+    "tags": [
+      "localpref"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "O que o AS_PATH ajuda a evitar?",
+    "options": [
+      "Loop de camada 2",
+      "Loop de roteamento inter-AS",
+      "Fragmentação",
+      "CRC"
+    ],
+    "correctIndex": 1,
+    "explanation": "AS_PATH permite detectar loops de anúncios entre AS.",
+    "difficulty": "medium",
+    "tags": [
+      "aspath"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Max-prefix é uma boa prática principalmente para:",
+    "options": [
+      "Aumentar throughput",
+      "Evitar receber uma tabela inesperadamente grande e derrubar a sessão/roteador",
+      "Melhorar potência RX",
+      "Trocar DR/BDR"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max-prefix previne impacto de leaks e tabelas enormes inesperadas.",
+    "difficulty": "medium",
+    "tags": [
+      "maxprefix"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em iBGP, por padrão, rotas aprendidas de um iBGP peer são anunciadas para outro iBGP peer?",
+    "options": [
+      "Sim, sempre",
+      "Não (regra: iBGP não repassa iBGP)",
+      "Só se houver NAT",
+      "Só em IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Para escalar iBGP, usa-se RR ou full-mesh; por padrão não há repasse iBGP→iBGP.",
+    "difficulty": "hard",
+    "tags": [
+      "ibgp",
+      "rr"
+    ]
+  },
+  {
+    "topic": "SFP",
+    "prompt": "DOM/DDM em módulos ópticos normalmente fornece:",
+    "options": [
+      "Somente VLAN",
+      "Temperatura e potência TX/RX (entre outros)",
+      "Tabela BGP",
+      "Custo OSPF"
+    ],
+    "correctIndex": 1,
+    "explanation": "DOM/DDM expõe métricas físicas como potência e temperatura.",
+    "difficulty": "easy",
+    "tags": [
+      "dom"
+    ]
+  },
+  {
+    "topic": "SFP",
+    "prompt": "Um aumento gradual de erros CRC ao longo de dias, sem mudança de configuração, sugere primeiro:",
+    "options": [
+      "Bug de software sempre",
+      "Degradação física (conector sujo, dobra, atenuação)",
+      "Ataque DDoS",
+      "MED errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tendência aponta para degradação física; valide ótica e conectores.",
+    "difficulty": "medium",
+    "tags": [
+      "crc"
+    ]
+  },
+  {
+    "topic": "SFP",
+    "prompt": "Se RX power está muito acima do recomendado (muito forte), um risco é:",
+    "options": [
+      "Roteador reiniciar por CPU",
+      "Saturar o receptor óptico e gerar erros",
+      "Aumentar MTU",
+      "Criar loops STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Potência excessiva pode saturar receptor e causar erros; use atenuador se necessário.",
+    "difficulty": "medium",
+    "tags": [
+      "rx"
+    ]
+  },
+  {
+    "topic": "SFP",
+    "prompt": "Qual combinação é típica para longas distâncias (metropolitana) em fibra monomodo?",
+    "options": [
+      "SR + MMF",
+      "LR + SMF",
+      "DAC + coax",
+      "RJ45 + UTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "LR (1310nm) normalmente em SMF para distâncias maiores.",
+    "difficulty": "easy",
+    "tags": [
+      "lr",
+      "smf"
+    ]
+  },
+  {
+    "topic": "SFP",
+    "prompt": "Ao trocar um SFP, boa prática é:",
+    "options": [
+      "Ignorar limpeza",
+      "Limpar conectores, validar compatibilidade e monitorar DOM após troca",
+      "Trocar o AS do roteador",
+      "Desligar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limpeza/compatibilidade e verificação pós-troca evitam problemas intermitentes.",
+    "difficulty": "easy",
+    "tags": [
+      "operacao"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "BCP38 está mais associado a:",
+    "options": [
+      "QoS",
+      "Antispoofing (filtrar origem inválida)",
+      "MPLS LDP",
+      "STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "BCP38 recomenda filtrar tráfego com IP de origem falsificado.",
+    "difficulty": "medium",
+    "tags": [
+      "bcp38"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "uRPF strict é mais seguro, mas pode quebrar tráfego quando:",
+    "options": [
+      "Há roteamento assimétrico",
+      "Há VLAN nativa",
+      "Há OSPF área 0",
+      "Há SFP LR"
+    ],
+    "correctIndex": 0,
+    "explanation": "uRPF strict exige que rota de retorno seja pela mesma interface; assimetria quebra.",
+    "difficulty": "hard",
+    "tags": [
+      "urpf"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Qual objetivo de 'max-prefix' + filtro de prefixos em borda?",
+    "options": [
+      "Aumentar a potência óptica",
+      "Conter leaks e reduzir impacto operacional",
+      "Melhorar STP",
+      "Trocar labels LDP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Guardrails protegem a rede contra vazamentos e anúncios indevidos.",
+    "difficulty": "easy",
+    "tags": [
+      "guardrails"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "TTL Security (GTSM) em BGP ajuda a:",
+    "options": [
+      "Evitar DDoS L7",
+      "Reduzir risco de sessões BGP fora do enlace esperado",
+      "Aumentar banda",
+      "Trocar DR/BDR"
+    ],
+    "correctIndex": 1,
+    "explanation": "GTSM usa TTL alto e verifica para limitar origem próxima (1 hop).",
+    "difficulty": "hard",
+    "tags": [
+      "gtsm"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Em ACLs, o princípio do menor privilégio significa:",
+    "options": [
+      "Permitir tudo e negar no final",
+      "Permitir somente o necessário e negar o resto",
+      "Usar apenas NAT",
+      "Evitar logs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Menor privilégio reduz superfície e erros.",
+    "difficulty": "easy",
+    "tags": [
+      "acl"
+    ]
+  },
+  {
+    "topic": "SFTP",
+    "prompt": "SFTP usa qual protocolo como transporte/segurança?",
+    "options": [
+      "TLS",
+      "SSH",
+      "IPsec",
+      "GRE"
+    ],
+    "correctIndex": 1,
+    "explanation": "SFTP roda sobre SSH.",
+    "difficulty": "easy",
+    "tags": [
+      "ssh"
+    ]
+  },
+  {
+    "topic": "SFTP",
+    "prompt": "Uma boa prática para automações de SFTP é:",
+    "options": [
+      "Usar senha de admin",
+      "Usar usuário dedicado e chave SSH com permissões mínimas",
+      "Desativar logs",
+      "Expor porta para Internet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Usuário dedicado + chave reduz risco e facilita auditoria.",
+    "difficulty": "easy",
+    "tags": [
+      "keys"
+    ]
+  },
+  {
+    "topic": "SFTP",
+    "prompt": "Chroot em SFTP é usado para:",
+    "options": [
+      "Aumentar throughput",
+      "Restringir o usuário a um diretório (jail)",
+      "Trocar OSPF área",
+      "Melhorar potência RX"
+    ],
+    "correctIndex": 1,
+    "explanation": "Chroot limita o alcance do usuário no filesystem.",
+    "difficulty": "medium",
+    "tags": [
+      "chroot"
+    ]
+  },
+  {
+    "topic": "SFTP",
+    "prompt": "Um risco comum ao habilitar SFTP com senha fraca exposta é:",
+    "options": [
+      "Loop STP",
+      "Brute force e comprometimento do host",
+      "MTU mismatch",
+      "Perda óptica"
+    ],
+    "correctIndex": 1,
+    "explanation": "Serviços SSH expostos com senha fraca atraem ataques de força bruta.",
+    "difficulty": "easy",
+    "tags": [
+      "bruteforce"
+    ]
+  },
+  {
+    "topic": "SFTP",
+    "prompt": "Para rastrear auditoria, o mais importante é:",
+    "options": [
+      "Desativar logs",
+      "Ativar logs de autenticação e transferências",
+      "Trocar AS do roteador",
+      "Fixar MTU em 9000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logs permitem investigação e detecção de abuso.",
+    "difficulty": "easy",
+    "tags": [
+      "logs"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Em uma rede GPON, o 'splitter 1:N' faz:",
+    "options": [
+      "Criptografia do tráfego",
+      "Divisão óptica passiva do sinal para múltiplas ONTs",
+      "Roteamento IP",
+      "Conversão elétrico-óptica"
+    ],
+    "correctIndex": 1,
+    "explanation": "Splitter é passivo e divide potência óptica entre múltiplas derivações.",
+    "difficulty": "easy",
+    "tags": [
+      "splitter"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Uma causa comum de ONT intermitente é:",
+    "options": [
+      "LOCAL_PREF baixo",
+      "Potência óptica RX no limite e variando",
+      "BGP community errada",
+      "STP bloqueando"
+    ],
+    "correctIndex": 1,
+    "explanation": "Potência no limite + variações (conector/curvatura/temperatura) causam intermitência.",
+    "difficulty": "easy",
+    "tags": [
+      "power"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Quanto maior o split (ex.: 1:64 vs 1:16), em geral:",
+    "options": [
+      "Maior potência por ONT",
+      "Menor potência por ONT (mais atenuação)",
+      "Não muda nada",
+      "Aumenta MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Split maior divide mais a potência, aumentando atenuação efetiva.",
+    "difficulty": "easy",
+    "tags": [
+      "budget"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Ao investigar baixa potência RX na ONT, o primeiro passo prático é:",
+    "options": [
+      "Trocar BGP timers",
+      "Inspecionar/limpar conectores e trocar patch/cordão",
+      "Trocar OSPF área",
+      "Aumentar LOCAL_PREF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conector sujo e patch ruim são causas frequentes e fáceis de validar.",
+    "difficulty": "easy",
+    "tags": [
+      "field"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Se várias ONTs no mesmo splitter caem juntas, a suspeita tende a ser:",
+    "options": [
+      "Problema individual de ONT",
+      "Problema comum (alimentação/porta OLT/feeder/splitter)",
+      "Config de Wi‑Fi",
+      "DNS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Falha em conjunto sugere ponto comum (OLT, feeder, splitter, energia).",
+    "difficulty": "medium",
+    "tags": [
+      "correlation"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Uma forma útil de diferenciar problema de feeder vs drop é:",
+    "options": [
+      "Ver LOCAL_PREF",
+      "Comparar potência e alarmes entre várias ONTs do mesmo PON",
+      "Ver STP root",
+      "Ver MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comparar múltiplas ONTs ajuda a isolar se é problema comum (feeder/OLT) ou individual (drop).",
+    "difficulty": "medium",
+    "tags": [
+      "pon"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Qual afirmação é mais correta sobre ODN?",
+    "options": [
+      "É ativa e amplifica sinal",
+      "É passiva (fibra, conectores, splitters) e define grande parte do orçamento óptico",
+      "É protocolo de roteamento",
+      "É camada 7"
+    ],
+    "correctIndex": 1,
+    "explanation": "ODN é infraestrutura passiva que impacta atenuação e qualidade do enlace.",
+    "difficulty": "medium",
+    "tags": [
+      "odn"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Se o RX na OLT está bom mas RX na ONT é ruim, isso pode indicar:",
+    "options": [
+      "Problema apenas no sentido downstream (feeder->ONT) ou medição/níveis no lado ONT",
+      "BGP down",
+      "OSPF stuck",
+      "LDP neighbor down"
+    ],
+    "correctIndex": 0,
+    "explanation": "Downstream e upstream têm características diferentes; compare TX/RX em ambos lados e sentidos.",
+    "difficulty": "hard",
+    "tags": [
+      "downstream"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em OSPF, o banco de dados de estado de enlace é chamado de:",
+    "options": [
+      "RIB",
+      "LSDB",
+      "FIB",
+      "ARP cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "LSDB (Link State Database) contém LSAs usados pelo SPF.",
+    "difficulty": "easy",
+    "tags": [
+      "lsdb"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual requisito deve bater para formar vizinhança OSPF na mesma rede?",
+    "options": [
+      "Mesmo AS_PATH",
+      "Mesma área e parâmetros de autenticação compatíveis",
+      "Mesmo MED",
+      "Mesmo RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Área e autenticação precisam ser compatíveis (entre outros).",
+    "difficulty": "easy",
+    "tags": [
+      "neighbor"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em área stub, qual tipo de LSA é normalmente bloqueado?",
+    "options": [
+      "Type 1",
+      "Type 2",
+      "Type 5",
+      "Type 3"
+    ],
+    "correctIndex": 2,
+    "explanation": "Áreas stub bloqueiam LSAs externos Type 5 (e 4), usando default.",
+    "difficulty": "hard",
+    "tags": [
+      "stub"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Router ID do OSPF é usado para:",
+    "options": [
+      "Definir MTU",
+      "Identificar unicamente o roteador no domínio OSPF",
+      "Definir VLAN nativa",
+      "Calcular potência óptica"
+    ],
+    "correctIndex": 1,
+    "explanation": "RID identifica o roteador para adjacências, LSAs e eleição.",
+    "difficulty": "easy",
+    "tags": [
+      "rid"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em rede broadcast, a eleição de DR/BDR usa principalmente:",
+    "options": [
+      "Menor AS number",
+      "Maior prioridade OSPF (e desempate por Router ID)",
+      "Menor custo",
+      "Maior MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Priority e router-id são usados na eleição em redes multiacesso.",
+    "difficulty": "medium",
+    "tags": [
+      "dr"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Se dois roteadores têm timers hello/dead diferentes, o resultado provável é:",
+    "options": [
+      "Adjacência forma normalmente",
+      "Adjacência não forma ou cai",
+      "Apenas muda o custo",
+      "Aumenta a potência RX"
+    ],
+    "correctIndex": 1,
+    "explanation": "Timers incompatíveis impedem manutenção da vizinhança.",
+    "difficulty": "medium",
+    "tags": [
+      "timers"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em OSPF, sumarização de rotas geralmente é feita em:",
+    "options": [
+      "Qualquer roteador P",
+      "ABR/ASBR (dependendo do tipo de sumarização)",
+      "Somente switches",
+      "Somente CE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sumarização inter-área em ABR; sumarização de externos em ASBR.",
+    "difficulty": "hard",
+    "tags": [
+      "summarization"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "O que é uma NSSA?",
+    "options": [
+      "Área que não permite rotas",
+      "Área stub que permite externos como Type 7 (traduzidos para Type 5 no ABR)",
+      "Um tipo de LSA",
+      "Um recurso de BGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "NSSA permite redistribuição controlada em áreas tipo stub.",
+    "difficulty": "hard",
+    "tags": [
+      "nssa"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Se a adjacência OSPF fica oscilando (Full↔Down) sem erros físicos, suspeite de:",
+    "options": [
+      "DNS",
+      "Timers muito agressivos/CPU alta/pacotes perdidos",
+      "LOCAL_PREF",
+      "RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Perda de hellos por CPU ou congestionamento pode derrubar vizinhança.",
+    "difficulty": "hard",
+    "tags": [
+      "flap"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "OSPF é um protocolo:",
+    "options": [
+      "Distance-vector",
+      "Link-state com SPF (Dijkstra)",
+      "Path-vector",
+      "Proprietário"
+    ],
+    "correctIndex": 1,
+    "explanation": "OSPF usa LSAs e SPF para calcular rotas.",
+    "difficulty": "easy",
+    "tags": [
+      "spf"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Você vê vizinhança OSPF em 2-Way em um segmento Ethernet com vários roteadores. Isso indica necessariamente problema?",
+    "options": [
+      "Sim, sempre",
+      "Não; pode ser normal entre não-DR/BDR",
+      "Sim; significa auth mismatch",
+      "Sim; significa MTU mismatch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em broadcast, não-DR normalmente mantém 2-Way entre si; Full só com DR/BDR.",
+    "difficulty": "medium",
+    "tags": [
+      "broadcast"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em links ponto-a-ponto, normalmente não existe:",
+    "options": [
+      "Adjacência",
+      "DR/BDR",
+      "Hello",
+      "LSDB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em p2p não há eleição de DR/BDR.",
+    "difficulty": "easy",
+    "tags": [
+      "p2p"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual comando/conceito ajuda a verificar se uma rota externa entrou como E1 vs E2?",
+    "options": [
+      "show ip bgp",
+      "Ver tipo de rota externa e custo adicional do caminho",
+      "show mac",
+      "ping"
+    ],
+    "correctIndex": 1,
+    "explanation": "E1 soma custo interno + externo; E2 usa apenas custo externo (com desempate).",
+    "difficulty": "expert",
+    "tags": [
+      "e1e2"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "No processo de best path, qual item geralmente tem prioridade maior: LOCAL_PREF ou AS_PATH?",
+    "options": [
+      "AS_PATH",
+      "LOCAL_PREF",
+      "MED",
+      "ORIGIN"
+    ],
+    "correctIndex": 1,
+    "explanation": "LOCAL_PREF é avaliado antes de AS_PATH na maioria das implementações.",
+    "difficulty": "medium",
+    "tags": [
+      "bestpath"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "MED é geralmente comparado quando:",
+    "options": [
+      "Sempre entre quaisquer rotas",
+      "Entre rotas vindas do mesmo AS vizinho (em muitos vendors, por padrão)",
+      "Apenas dentro de iBGP",
+      "Apenas em IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "MED é atributo sugerido pelo vizinho; comparação costuma ocorrer entre rotas do mesmo AS de origem.",
+    "difficulty": "hard",
+    "tags": [
+      "med"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "COMMUNITY em BGP é usada principalmente para:",
+    "options": [
+      "Aumentar MTU",
+      "Marcar rotas para aplicar políticas (ex.: blackhole, preferir saída)",
+      "Eleger DR",
+      "Trocar labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Communities facilitam policy por marcação.",
+    "difficulty": "medium",
+    "tags": [
+      "community"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Route Reflector é usado para:",
+    "options": [
+      "Substituir OSPF",
+      "Evitar full-mesh iBGP (escala)",
+      "Trocar potência óptica",
+      "Criptografar BGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "RR permite escalar iBGP reduzindo necessidade de full-mesh.",
+    "difficulty": "medium",
+    "tags": [
+      "rr"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em BGP, o atributo NEXT_HOP em iBGP normalmente:",
+    "options": [
+      "É sempre alterado automaticamente",
+      "Pode precisar de next-hop-self dependendo do desenho",
+      "É removido",
+      "Vira MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em iBGP, NEXT_HOP pode permanecer o do eBGP; next-hop-self é comum em edge/RR conforme cenário.",
+    "difficulty": "hard",
+    "tags": [
+      "nexthop"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se a sessão eBGP está Established mas você não recebe rotas, uma causa comum é:",
+    "options": [
+      "Falta de prefixos anunciados pelo peer ou filtros (in/out) bloqueando",
+      "MTU mismatch sempre",
+      "STP bloqueando",
+      "ARP cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sessão up não garante rotas; filtros/políticas podem bloquear tudo.",
+    "difficulty": "medium",
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Um 'route leak' típico é:",
+    "options": [
+      "Erro de CRC",
+      "Anunciar rotas internas/totalidade da tabela para um peer/cliente indevido",
+      "Loop STP",
+      "MTU baixa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Leaks ocorrem por falta de filtros e podem causar incidentes grandes.",
+    "difficulty": "medium",
+    "tags": [
+      "leak"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "RPKI (ROV) é usado para:",
+    "options": [
+      "Eleger DR/BDR",
+      "Validar se uma origem AS é autorizada a anunciar um prefixo",
+      "Aumentar MTU",
+      "Trocar labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "RPKI valida origem (ROA) e ajuda a filtrar anúncios inválidos.",
+    "difficulty": "hard",
+    "tags": [
+      "rpki"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Ao aplicar max-prefix, uma prática segura é:",
+    "options": [
+      "Colocar limite baixo sem alarme",
+      "Configurar limite com warning/threshold e ação controlada",
+      "Desativar logs",
+      "Aceitar tudo"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max-prefix deve ter threshold e ação planejada para evitar derrubar sessão por picos esperados.",
+    "difficulty": "hard",
+    "tags": [
+      "maxprefix"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se você prefere saída por um upstream, normalmente ajusta:",
+    "options": [
+      "MED no inbound",
+      "LOCAL_PREF no inbound",
+      "RD",
+      "STP priority"
+    ],
+    "correctIndex": 1,
+    "explanation": "Preferência de saída é política interna; LOCAL_PREF é o principal knob.",
+    "difficulty": "easy",
+    "tags": [
+      "traffic-engineering"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Para influenciar entrada (inbound) de tráfego, técnicas comuns incluem:",
+    "options": [
+      "Aumentar LOCAL_PREF do seu vizinho",
+      "AS-PATH prepend e communities do upstream",
+      "Trocar MTU",
+      "Trocar VLAN nativa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inbound é controlado pelo outro lado; você influencia via prepend/communities/announcements.",
+    "difficulty": "hard",
+    "tags": [
+      "inbound"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "O que significa 'full table' em um ISP?",
+    "options": [
+      "Somente rotas locais",
+      "Receber a tabela global de rotas (Internet) de um upstream",
+      "Apenas rotas OSPF",
+      "Somente rotas VPN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Full table é a tabela global de rotas IPv4/IPv6 recebida de upstreams.",
+    "difficulty": "easy",
+    "tags": [
+      "internet"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se o BGP flapa exatamente a cada N segundos, suspeite de:",
+    "options": [
+      "Timers/keepalive/holdtime ou instabilidade de link",
+      "Potência RX alta demais sempre",
+      "STP loop",
+      "ARP cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Periodicidade aponta para timers ou eventos recorrentes de sessão/link.",
+    "difficulty": "medium",
+    "tags": [
+      "timers"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Uma boa prática para reduzir impacto de instabilidades de sessão é:",
+    "options": [
+      "Desativar BFD sempre",
+      "Usar BFD onde apropriado + políticas de dampening com cuidado",
+      "Desativar logs",
+      "Usar apenas estático"
+    ],
+    "correctIndex": 1,
+    "explanation": "BFD ajuda detecção rápida; dampening requer cautela para não piorar.",
+    "difficulty": "hard",
+    "tags": [
+      "bfd"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Um cliente reclama que 'navega' mas VPN corporativa não conecta. Ping pequeno funciona, grande falha. Suspeita principal?",
+    "options": [
+      "DNS",
+      "MTU/PMTUD (ICMP bloqueado)",
+      "BGP best path",
+      "STP loop"
+    ],
+    "correctIndex": 1,
+    "explanation": "VPNs (IPsec/GRE) aumentam overhead; PMTUD/MTU é causa comum quando somente pacotes grandes falham.",
+    "difficulty": "medium",
+    "tags": [
+      "mtu",
+      "vpn"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "OSPF entre dois roteadores fica em ExStart e não evolui. Primeira checagem prática?",
+    "options": [
+      "Verificar MTU e tipo de encapsulamento nos dois lados",
+      "Trocar LOCAL_PREF",
+      "Limpar conector óptico",
+      "Aumentar split GPON"
+    ],
+    "correctIndex": 0,
+    "explanation": "ExStart costuma envolver negociação de DBD; MTU mismatch é uma das causas mais comuns.",
+    "difficulty": "hard",
+    "tags": [
+      "ospf",
+      "mtu"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "BGP está Established, mas não há rotas na RIB. O que verificar primeiro?",
+    "options": [
+      "Prefixos anunciados e filtros/políticas de entrada/saída",
+      "MTU da VLAN nativa",
+      "STP root",
+      "RD/RT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sessão up não significa rotas aceitas; filtros/políticas podem estar bloqueando tudo.",
+    "difficulty": "medium",
+    "tags": [
+      "bgp",
+      "policy"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Latência alta aparece apenas em horário de pico e afeta vários serviços. Um caminho inicial razoável é:",
+    "options": [
+      "Ver saturação (interfaces/queues), perda e CPU/memória",
+      "Trocar SFPs de todos links",
+      "Desativar OSPF",
+      "Trocar RTs L3VPN"
+    ],
+    "correctIndex": 0,
+    "explanation": "Correlação com pico sugere congestão/queue/policing; valide métricas antes de mudanças invasivas.",
+    "difficulty": "medium",
+    "tags": [
+      "capacity"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Você recebe alerta de CRC subindo em um link óptico, mas tráfego ainda passa. A ação mais prudente é:",
+    "options": [
+      "Ignorar até cair",
+      "Agendar manutenção: limpar conectores, trocar patch e monitorar tendência",
+      "Trocar o AS do roteador",
+      "Habilitar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "CRC subindo é sinal precoce; agir preventivamente evita indisponibilidade.",
+    "difficulty": "easy",
+    "tags": [
+      "optica"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Em IPv6, o equivalente ao ARP é:",
+    "options": [
+      "DHCP",
+      "NDP (Neighbor Discovery)",
+      "BGP",
+      "STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "IPv6 usa Neighbor Discovery Protocol (ICMPv6) para resolver vizinhos.",
+    "difficulty": "medium",
+    "tags": [
+      "ipv6"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "O que acontece quando um roteador recebe um pacote com TTL=1?",
+    "options": [
+      "Encaminha normalmente",
+      "Descarta e pode enviar ICMP Time Exceeded",
+      "Troca o MAC",
+      "Fragmenta"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ao decrementar TTL para 0, descarta e geralmente envia ICMP Time Exceeded.",
+    "difficulty": "easy",
+    "tags": [
+      "ttl"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Fragmentação em IPv6 é feita por:",
+    "options": [
+      "Roteadores no caminho",
+      "Somente o host de origem (Path MTU)",
+      "Switches L2",
+      "BGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Em IPv6, roteadores não fragmentam; origem faz fragmentação quando necessário.",
+    "difficulty": "hard",
+    "tags": [
+      "ipv6",
+      "mtu"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Se um serviço funciona em um provedor e falha em outro, e MTU está ok, um próximo passo é checar:",
+    "options": [
+      "Políticas de roteamento/peering e caminho (traceroute, BGP)",
+      "Potência RX em GPON",
+      "STP root",
+      "Chroot do SFTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diferenças de caminho/peering/política podem afetar acesso.",
+    "difficulty": "medium",
+    "tags": [
+      "routing"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Qual é uma boa prática para evitar conflitos de endereços RFC1918 ao integrar redes?",
+    "options": [
+      "Usar qualquer range sem planejamento",
+      "Planejar endereçamento e sumarização; evitar sobreposição",
+      "Aumentar MTU",
+      "Trocar SFP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sobreposição de RFC1918 causa problemas em VPNs e integrações; planejamento evita conflitos.",
+    "difficulty": "medium",
+    "tags": [
+      "addressing"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "RSTP (802.1w) em geral converge:",
+    "options": [
+      "Mais lento que STP",
+      "Mais rápido que STP",
+      "Apenas em VLAN nativa",
+      "Somente em MPLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "RSTP melhora tempos de convergência comparado ao STP clássico.",
+    "difficulty": "easy",
+    "tags": [
+      "rstp"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Port-channel/LACP é usado para:",
+    "options": [
+      "Aumentar split GPON",
+      "Agregação de links e redundância",
+      "Trocar LOCAL_PREF",
+      "Gerar labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "LACP agrega múltiplos links para capacidade e redundância.",
+    "difficulty": "easy",
+    "tags": [
+      "lacp"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Um problema comum em port-channel é:",
+    "options": [
+      "AS_PATH prepend",
+      "Inconsistência de configuração (VLANs/MTU) entre membros",
+      "RPKI inválido",
+      "RD errado"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mismatches entre membros geram bloqueios, flaps ou tráfego desigual.",
+    "difficulty": "medium",
+    "tags": [
+      "port-channel"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "BPDU Guard é uma proteção para:",
+    "options": [
+      "Evitar loops em access ports ao receber BPDUs inesperados",
+      "Aumentar throughput",
+      "Trocar DR/BDR",
+      "Criptografar tráfego"
+    ],
+    "correctIndex": 0,
+    "explanation": "BPDU Guard derruba/err-disable porta de acesso que recebe BPDU, prevenindo loops.",
+    "difficulty": "hard",
+    "tags": [
+      "stp"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Storm-control serve para:",
+    "options": [
+      "Evitar fragmentação",
+      "Limitar broadcast/multicast/unknown-unicast para reduzir tempestades",
+      "Escolher melhor rota BGP",
+      "Trocar labels LDP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Controla tráfego de tempestade para proteger o switch/rede.",
+    "difficulty": "medium",
+    "tags": [
+      "storm-control"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Se o IGP cai entre P e PE, um efeito provável em MPLS é:",
+    "options": [
+      "Nada muda",
+      "LSPs e forwarding por label podem cair (labels dependem do caminho)",
+      "Só muda STP",
+      "SFTP para"
+    ],
+    "correctIndex": 1,
+    "explanation": "MPLS depende de reachability do IGP; instabilidade derruba LSPs.",
+    "difficulty": "medium",
+    "tags": [
+      "igp"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Qual mensagem/protocolo é comumente associado a LDP?",
+    "options": [
+      "TCP/UDP 646",
+      "TCP 179",
+      "UDP 67",
+      "ICMP"
+    ],
+    "correctIndex": 0,
+    "explanation": "LDP usa porta 646 (vendor-dependent para detalhes), distinta do BGP 179.",
+    "difficulty": "hard",
+    "tags": [
+      "ldp"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Em MPLS, o rótulo (label) é usado para:",
+    "options": [
+      "Identificar VLAN",
+      "Selecionar a próxima ação de encaminhamento (swap/push/pop)",
+      "Calcular SPF",
+      "Criptografar pacote"
+    ],
+    "correctIndex": 1,
+    "explanation": "Label consulta LFIB e define ação de encaminhamento.",
+    "difficulty": "medium",
+    "tags": [
+      "label"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Em redes modernas, qual tecnologia pode ser usada como alternativa/parte do core além de MPLS?",
+    "options": [
+      "STP",
+      "Segment Routing",
+      "ARP",
+      "SFTP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Segment Routing (SR-MPLS/SRv6) é alternativa moderna ao MPLS clássico em muitos casos.",
+    "difficulty": "hard",
+    "tags": [
+      "sr"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "O termo LER/PE normalmente se refere a roteadores que:",
+    "options": [
+      "Apenas fazem swap no core",
+      "Impoem/retiram labels (push/pop) e conectam serviços/VRFs",
+      "Somente comutam L2",
+      "Só fazem NAT"
+    ],
+    "correctIndex": 1,
+    "explanation": "PE/LER fazem edge do MPLS e suportam serviços (ex.: VRFs).",
+    "difficulty": "easy",
+    "tags": [
+      "pe"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Quando uma VRF não tem rota default e o cliente perde Internet, uma causa comum é:",
+    "options": [
+      "RD errado sempre",
+      "Política de export/import não inclui default (RT) ou default não está sendo anunciado",
+      "MTU baixa",
+      "STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default precisa ser anunciado/filtrado corretamente para aparecer na VRF.",
+    "difficulty": "medium",
+    "tags": [
+      "default"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em L3VPN, vazamento entre clientes geralmente ocorre por:",
+    "options": [
+      "LDP neighbor down",
+      "RTs muito permissivos ou reutilizados incorretamente",
+      "AS_PATH pequeno",
+      "CRC"
+    ],
+    "correctIndex": 1,
+    "explanation": "RT define import/export; erro causa leak entre VRFs.",
+    "difficulty": "hard",
+    "tags": [
+      "leak"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Se o tráfego entre sites do cliente passa, mas o traceroute mostra saltos 'estranhos', isso pode ser:",
+    "options": [
+      "Normal: core MPLS não aparece como IP hops (ou aparece diferente por ICMP)",
+      "Sempre ataque",
+      "Sempre MTU",
+      "Sempre STP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Traceroute em MPLS pode ocultar hops (PHP) ou mostrar LSRs conforme TTL propagation.",
+    "difficulty": "hard",
+    "tags": [
+      "ttl-prop"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "O que é VRF?",
+    "options": [
+      "Uma VLAN",
+      "Uma tabela de roteamento separada por cliente/serviço no PE",
+      "Um tipo de SFP",
+      "Uma ACL"
+    ],
+    "correctIndex": 1,
+    "explanation": "VRF isola rotas por instância, permitindo múltiplos clientes com sobreposição.",
+    "difficulty": "easy",
+    "tags": [
+      "vrf"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "MP-BGP em L3VPN carrega, além do prefixo, informações como:",
+    "options": [
+      "CRC e FEC",
+      "RD/RT e label VPN",
+      "Timers OSPF",
+      "VLAN nativa"
+    ],
+    "correctIndex": 1,
+    "explanation": "VPN routes carregam RD/RT e label para encaminhamento ao egress.",
+    "difficulty": "hard",
+    "tags": [
+      "vpnv4"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Qual prática reduz risco de 'customer route leak' em BGP cliente?",
+    "options": [
+      "Aceitar full table do cliente",
+      "Aplicar prefix-list/IRR/RPKI (quando possível) e limites",
+      "Trocar MTU",
+      "Habilitar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Filtros e limites previnem que cliente anuncie algo indevido.",
+    "difficulty": "medium",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Um 'blackhole community' normalmente serve para:",
+    "options": [
+      "Aumentar tráfego",
+      "Sinalizar para descartar tráfego para um prefixo (mitigação DDoS)",
+      "Trocar DR",
+      "Criar VRF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blackhole é usado para mitigação, descartando tráfego próximo à borda.",
+    "difficulty": "hard",
+    "tags": [
+      "ddos"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Logs em borda são importantes porque:",
+    "options": [
+      "Consomem CPU sem benefício",
+      "Permitem auditoria e correlação durante incidentes",
+      "Aumentam potência óptica",
+      "Substituem ACL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logs ajudam investigação e detecção de padrões de ataque/erro.",
+    "difficulty": "easy",
+    "tags": [
+      "logging"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Rate-limit de ICMP deve ser:",
+    "options": [
+      "Zero sempre",
+      "Balanceado: suficiente para diagnósticos, mas limitado para evitar abuso",
+      "Somente em MPLS",
+      "Somente em GPON"
+    ],
+    "correctIndex": 1,
+    "explanation": "ICMP é útil para diagnóstico/PMTUD; limite reduz abuso sem quebrar tudo.",
+    "difficulty": "hard",
+    "tags": [
+      "icmp"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "Em borda ISP, uma abordagem comum para proteger roteador é:",
+    "options": [
+      "Permitir tudo na control-plane",
+      "Aplicar CoPP/CPPr (control-plane policing)",
+      "Desativar OSPF",
+      "Fixar MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "CoPP/CPPr protege a control-plane contra tráfego excessivo.",
+    "difficulty": "hard",
+    "tags": [
+      "copp"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Um link está UP, mas tráfego some após mudança de VLAN. Checagem mais direta:",
+    "options": [
+      "Potência RX",
+      "VLAN access/trunk (tagging) e allowed VLANs",
+      "LOCAL_PREF",
+      "RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mudança de VLAN frequentemente causa mismatch em access/trunk/allowed VLAN.",
+    "difficulty": "easy",
+    "tags": [
+      "vlan"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Depois de ativar uRPF strict em um edge, alguns clientes perdem acesso intermitente. Por quê?",
+    "options": [
+      "Porque uRPF exige caminho simétrico e pode descartar tráfego legítimo em assimetria",
+      "Porque aumenta MTU",
+      "Porque muda STP",
+      "Porque troca labels"
+    ],
+    "correctIndex": 0,
+    "explanation": "uRPF strict pode falhar em redes com retorno por outra interface.",
+    "difficulty": "hard",
+    "tags": [
+      "urpf"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "OSPF vizinhança não forma e fica em Init. Qual item é suspeito?",
+    "options": [
+      "Recebe Hello mas não vê seu próprio RID: problema de unicast/multicast ou filtros",
+      "RD/RT",
+      "AS_PATH",
+      "Split GPON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Init indica Hello recebido, mas não aparece no campo neighbor; pode ser filtro, mismatch ou comunicação parcial.",
+    "difficulty": "expert",
+    "tags": [
+      "ospf"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "MPLS L3VPN: rotas aparecem na VRF, mas ping entre sites falha. Um próximo passo é:",
+    "options": [
+      "Verificar label forwarding/LSP até o PE remoto e next-hop reachability",
+      "Aumentar LOCAL_PREF",
+      "Trocar STP root",
+      "Trocar splitter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Se control-plane está ok, valide data-plane (labels/LSP/forwarding).",
+    "difficulty": "hard",
+    "tags": [
+      "mpls"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "BGP com upstream cai quando tráfego aumenta. Um suspeito é:",
+    "options": [
+      "CoPP/CPU/planejamento de control-plane ou saturação de interface/queue",
+      "VLAN nativa",
+      "RD",
+      "LACP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Picos podem causar saturação, drops de keepalive, CPU alta, CoPP agressivo.",
+    "difficulty": "hard",
+    "tags": [
+      "bgp"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Uma rota específica está indo pelo upstream errado. O ajuste mais provável é:",
+    "options": [
+      "LOCAL_PREF/route-policy interno",
+      "MTU",
+      "STP",
+      "DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Preferência de saída é controlada por política interna, geralmente LOCAL_PREF.",
+    "difficulty": "easy",
+    "tags": [
+      "te"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "GPON: apenas uma ONT cai e volta; outras no mesmo PON estão ok. O mais provável é:",
+    "options": [
+      "Problema no drop/patch/conector da ONT",
+      "Problema de feeder/OLT",
+      "RPKI",
+      "RR"
+    ],
+    "correctIndex": 0,
+    "explanation": "Problema isolado sugere componente individual do assinante.",
+    "difficulty": "easy",
+    "tags": [
+      "gpon"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Switch: CPU alta e muitos broadcasts. A ação de contenção imediata pode ser:",
+    "options": [
+      "Isolar/err-disable a porta suspeita e aplicar storm-control",
+      "Aumentar MTU",
+      "Trocar RD",
+      "Aumentar LOCAL_PREF"
+    ],
+    "correctIndex": 0,
+    "explanation": "Conter tempestade e isolar origem reduz impacto enquanto investiga loop.",
+    "difficulty": "medium",
+    "tags": [
+      "loop"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Você vê muitos 'interface up/down' em logs mas potência RX está estável. Uma hipótese é:",
+    "options": [
+      "Problema elétrico/porta, flapping físico no cobre, ou negociação/duplex",
+      "RT errado",
+      "BGP community",
+      "OSPF área"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flap pode ser físico/camada 1/2 (porta/cabo/negociação), não necessariamente óptico.",
+    "difficulty": "medium",
+    "tags": [
+      "l1"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Usuários reclamam de lentidão apenas em um serviço específico (ex.: vídeo). O melhor começo é:",
+    "options": [
+      "Separar por destino/peering e comparar rotas/latência por upstream",
+      "Trocar todos SFPs",
+      "Desativar OSPF",
+      "Trocar split"
+    ],
+    "correctIndex": 0,
+    "explanation": "Serviço específico sugere caminho/peering/cdn; compare rotas e upstream.",
+    "difficulty": "medium",
+    "tags": [
+      "peering"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "BGP usa qual porta TCP por padrão?",
+    "options": [
+      "22",
+      "179",
+      "646",
+      "443"
+    ],
+    "correctIndex": 1,
+    "explanation": "BGP usa TCP/179.",
+    "difficulty": "easy",
+    "tags": [
+      "tcp179"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Holdtime em BGP serve para:",
+    "options": [
+      "Controlar MTU",
+      "Determinar quanto tempo esperar sem receber keepalive antes de derrubar sessão",
+      "Definir RT",
+      "Limitar broadcast"
+    ],
+    "correctIndex": 1,
+    "explanation": "Holdtime expira se não houver keepalives/updates dentro do intervalo.",
+    "difficulty": "medium",
+    "tags": [
+      "timers"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em muitas implantações, 'route-refresh' permite:",
+    "options": [
+      "Trocar potência óptica",
+      "Reaplicar políticas sem derrubar sessão",
+      "Eleger DR",
+      "Criar VRF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Route-refresh/soft reconfig permite solicitar reenvio de rotas para novas políticas.",
+    "difficulty": "hard",
+    "tags": [
+      "route-refresh"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se você anuncia um prefixo mais específico (/24) e um agregado (/20), o tráfego inbound tende a seguir:",
+    "options": [
+      "O agregado sempre",
+      "O mais específico (longest prefix match)",
+      "O menor AS_PATH sempre",
+      "O maior MED"
+    ],
+    "correctIndex": 1,
+    "explanation": "Encaminhamento IP usa longest prefix match: mais específico vence.",
+    "difficulty": "medium",
+    "tags": [
+      "lpm"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em peering IX, uma boa prática é:",
+    "options": [
+      "Sem filtros",
+      "Aplicar filtros (IRR/RPKI quando possível), limitar sessão ao IX e usar max-prefix",
+      "Rodar OSPF com o peer",
+      "Trocar RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "IX exige higiene: filtros e limites para evitar leaks.",
+    "difficulty": "medium",
+    "tags": [
+      "ix"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "O atributo ORIGIN pode ser:",
+    "options": [
+      "Only IGP",
+      "IGP/EGP/INCOMPLETE",
+      "MED/LOCAL_PREF",
+      "RD/RT"
+    ],
+    "correctIndex": 1,
+    "explanation": "ORIGIN indica origem (IGP/EGP/Incomplete) e entra no best path.",
+    "difficulty": "hard",
+    "tags": [
+      "origin"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Uma sessão BGP pode estar Established mas sem tráfego útil por causa de:",
+    "options": [
+      "CRC em GPON",
+      "Políticas que rejeitam todas as rotas (in/out)",
+      "STP root",
+      "SFTP chroot"
+    ],
+    "correctIndex": 1,
+    "explanation": "Políticas podem filtrar tudo mesmo com sessão estabelecida.",
+    "difficulty": "easy",
+    "tags": [
+      "filters"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Para evitar que um RR cause loop de reflexão, existe o conceito de:",
+    "options": [
+      "Cluster ID / Originator ID",
+      "MTU-ignore",
+      "Native VLAN",
+      "DOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "RR usa Originator/Cluster para prevenir loops de reflexão.",
+    "difficulty": "expert",
+    "tags": [
+      "rr"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "BGP Graceful Restart visa:",
+    "options": [
+      "Trocar SFP",
+      "Manter forwarding durante restart do plano de controle (com suporte)",
+      "Eleger DR",
+      "Fragmentar pacotes"
+    ],
+    "correctIndex": 1,
+    "explanation": "GR ajuda a reduzir impacto durante reinício/upgrade do controle-plane.",
+    "difficulty": "hard",
+    "tags": [
+      "graceful"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Quando você quer reduzir inbound de um prefixo por um upstream, uma tática é:",
+    "options": [
+      "Aumentar LOCAL_PREF no seu roteador",
+      "AS_PATH prepend nesse upstream",
+      "Aumentar MTU",
+      "Trocar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "AS_PATH prepend torna rota menos atrativa para o mundo via aquele upstream.",
+    "difficulty": "medium",
+    "tags": [
+      "prepend"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Um benefício de usar communities bem padronizadas é:",
+    "options": [
+      "Aumentar potência RX",
+      "Automatizar políticas em múltiplos peers sem regras gigantes",
+      "Trocar labels LDP",
+      "Evitar ARP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Communities simplificam policy e automação.",
+    "difficulty": "medium",
+    "tags": [
+      "automation"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se um peer envia rota com NEXT_HOP inalcançável, sua ação típica é:",
+    "options": [
+      "Aceitar mesmo assim",
+      "Garantir reachability do next-hop (IGP/static) ou usar next-hop-self no ponto correto",
+      "Trocar RD",
+      "Trocar VLAN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sem reachability do next-hop, rota não instala ou não encaminha corretamente.",
+    "difficulty": "hard",
+    "tags": [
+      "nexthop"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "MED é geralmente preferido quando:",
+    "options": [
+      "Maior MED",
+      "Menor MED",
+      "MED não é comparado",
+      "Somente em iBGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Por padrão, menor MED é melhor (quando comparado).",
+    "difficulty": "medium",
+    "tags": [
+      "med"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em BGP, o que significa 'soft clear'?",
+    "options": [
+      "Reiniciar roteador",
+      "Reaplicar políticas e atualizar rotas sem derrubar a sessão (quando suportado)",
+      "Trocar MTU",
+      "Trocar SFP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soft clear evita queda da sessão, reduzindo impacto.",
+    "difficulty": "hard",
+    "tags": [
+      "soft"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "O que é um 'route-map/route-policy' em BGP (conceito)?",
+    "options": [
+      "Um cabo óptico",
+      "Conjunto de regras para filtrar/modificar rotas",
+      "Um tipo de LSA",
+      "Uma VLAN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Políticas controlam aceitação e atributos de rotas.",
+    "difficulty": "easy",
+    "tags": [
+      "policy"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se você recebe rota default 0.0.0.0/0 de um upstream, isso geralmente significa:",
+    "options": [
+      "Você tem full table",
+      "Seu roteador pode encaminhar para Internet via aquele upstream sem rota específica",
+      "OSPF é desnecessário",
+      "MPLS caiu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default oferece caminho genérico para destinos desconhecidos (com menos controle).",
+    "difficulty": "easy",
+    "tags": [
+      "default"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Em 'blackhole', normalmente você anuncia o prefixo com:",
+    "options": [
+      "LOCAL_PREF maior",
+      "Community especial e next-hop que descarta (ou null-route)",
+      "MTU menor",
+      "STP priority"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blackhole usa policy/community para descartar tráfego de ataque.",
+    "difficulty": "hard",
+    "tags": [
+      "blackhole"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Uma boa prática para clientes BGP é também aplicar:",
+    "options": [
+      "Sem limite de AS_PATH",
+      "Prefix-limit e as-path filters (se aplicável)",
+      "Desativar logs",
+      "Habilitar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limites e filtros reduzem risco de vazamentos e erros.",
+    "difficulty": "medium",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Quando duas rotas são idênticas em vários atributos, um tie-break comum é:",
+    "options": [
+      "Maior router-id",
+      "Menor router-id (depende de vendor)",
+      "Maior MTU",
+      "Mais CRC"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tie-breaks variam, mas router-id e idade podem entrar; o importante é entender que existe desempate final.",
+    "difficulty": "expert",
+    "tags": [
+      "tiebreak"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "LSA Type 1 é gerado por:",
+    "options": [
+      "DR apenas",
+      "Cada roteador para descrever links dentro da área",
+      "ASBR externo",
+      "Switch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Type 1 (Router LSA) descreve links do roteador dentro da área.",
+    "difficulty": "hard",
+    "tags": [
+      "lsa"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "LSA Type 2 representa:",
+    "options": [
+      "Rede multiacesso gerada pelo DR",
+      "Rotas externas",
+      "Sumarização inter-área",
+      "NSSA externos"
+    ],
+    "correctIndex": 0,
+    "explanation": "Type 2 (Network LSA) é gerado pelo DR em redes broadcast/NBMA.",
+    "difficulty": "hard",
+    "tags": [
+      "lsa"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual área normalmente deve existir em OSPF hierárquico?",
+    "options": [
+      "Área 1",
+      "Área 0",
+      "Área 100",
+      "Qualquer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Área 0 é o backbone lógico do OSPF.",
+    "difficulty": "easy",
+    "tags": [
+      "area0"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "O que um ABR faz?",
+    "options": [
+      "Conecta duas áreas OSPF e pode sumarizar rotas inter-área",
+      "Troca labels LDP",
+      "Define LOCAL_PREF",
+      "Faz split GPON"
+    ],
+    "correctIndex": 0,
+    "explanation": "ABR liga áreas ao backbone e anuncia LSAs inter-área.",
+    "difficulty": "medium",
+    "tags": [
+      "abr"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em OSPF, autenticação pode ser usada para:",
+    "options": [
+      "Criptografar todo tráfego IP",
+      "Evitar que vizinhos não autorizados formem adjacência",
+      "Aumentar MTU",
+      "Substituir BGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Auth protege o plano de controle OSPF (vizinhança/LSAs).",
+    "difficulty": "medium",
+    "tags": [
+      "auth"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "O que é 'passive interface' em OSPF?",
+    "options": [
+      "Interface que não envia hellos (não forma vizinhança), mas anuncia rede",
+      "Interface que desliga a porta",
+      "Interface com MTU 0",
+      "Interface trunk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passiva anuncia a rede sem formar adjacência naquela interface.",
+    "difficulty": "medium",
+    "tags": [
+      "passive"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Qual consequência de redistribuir muitas rotas externas em OSPF sem controle?",
+    "options": [
+      "Menos LSAs",
+      "Aumento de LSAs e carga no SPF/LSDB, risco de instabilidade",
+      "Melhora DOM",
+      "Reduz MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Redistribuição excessiva aumenta complexidade e carga.",
+    "difficulty": "hard",
+    "tags": [
+      "redistribution"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em geral, que tipo de tráfego OSPF usa para Hellos em redes broadcast?",
+    "options": [
+      "Unicast para 8.8.8.8",
+      "Multicast 224.0.0.5/224.0.0.6",
+      "TCP/179",
+      "UDP/646"
+    ],
+    "correctIndex": 1,
+    "explanation": "OSPF usa multicast (AllSPFRouters/AllDRRouters) em IPv4.",
+    "difficulty": "hard",
+    "tags": [
+      "multicast"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Se um link oscila e SPF roda frequentemente, uma mitigação possível é:",
+    "options": [
+      "Aumentar jitter",
+      "Ajustar timers/LSA throttling e estabilizar o físico",
+      "Trocar LOCAL_PREF",
+      "Trocar splitter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Throttling e melhoria física reduzem churn de SPF.",
+    "difficulty": "expert",
+    "tags": [
+      "throttle"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em redes grandes, IS-IS vs OSPF: uma diferença comum é:",
+    "options": [
+      "IS-IS roda sobre IP",
+      "IS-IS roda diretamente sobre L2 (CLNS) em muitos casos",
+      "OSPF não usa áreas",
+      "IS-IS não tem métricas"
+    ],
+    "correctIndex": 1,
+    "explanation": "IS-IS é frequentemente L2 (CLNS) e é popular em provedores; ambos são link-state.",
+    "difficulty": "hard",
+    "tags": [
+      "isis"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Qual tabela é consultada para encaminhar pacotes rotulados no roteador (conceito)?",
+    "options": [
+      "ARP table",
+      "LFIB/Label forwarding table",
+      "DNS cache",
+      "LSDB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Encaminhamento MPLS usa tabela de labels (LFIB/LFWD).",
+    "difficulty": "hard",
+    "tags": [
+      "lfib"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Se LDP neighbor está down mas IGP está up, o efeito pode ser:",
+    "options": [
+      "Nada",
+      "Tráfego MPLS pode falhar (sem labels), apesar de haver reachability IP",
+      "BGP sempre cai",
+      "GPON cai"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sem labels, MPLS forwarding pode quebrar; dependendo de fallback, pode haver impacto.",
+    "difficulty": "hard",
+    "tags": [
+      "ldp"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "O que é uma FEC no contexto de MPLS?",
+    "options": [
+      "Um erro de correção (FEC) óptico",
+      "Conjunto de pacotes que recebem o mesmo tratamento/label (Forwarding Equivalence Class)",
+      "Uma VRF",
+      "Um LSA"
+    ],
+    "correctIndex": 1,
+    "explanation": "FEC define grupo de encaminhamento associado a labels.",
+    "difficulty": "hard",
+    "tags": [
+      "fec"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Em MPLS, 'label imposition' refere-se a:",
+    "options": [
+      "Remover label",
+      "Adicionar (push) label ao pacote na entrada do domínio MPLS",
+      "Trocar VLAN",
+      "Trocar AS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Imposition é push, tipicamente no ingress PE/LER.",
+    "difficulty": "medium",
+    "tags": [
+      "push"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Se você quer garantir caminho explícito no core, uma tecnologia clássica é:",
+    "options": [
+      "STP",
+      "RSVP-TE",
+      "ARP",
+      "DHCP"
+    ],
+    "correctIndex": 1,
+    "explanation": "RSVP-TE permite engenharia de tráfego com LSPs explícitos.",
+    "difficulty": "hard",
+    "tags": [
+      "te"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em L3VPN, o roteador P do core normalmente precisa manter rotas de cliente na RIB?",
+    "options": [
+      "Sim, todas",
+      "Não; P só transporta labels e conhece loopbacks/infra",
+      "Sim, de alguns clientes",
+      "Apenas IPv6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Roteadores P não carregam VRFs de cliente, mantendo o core simples.",
+    "difficulty": "easy",
+    "tags": [
+      "p"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Se a VRF tem rota, mas ARP/gateway do cliente não responde, uma possibilidade é:",
+    "options": [
+      "Problema no CE/LAN do cliente ou encapsulamento/VRF interface",
+      "BGP community",
+      "LDP label",
+      "DR election"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nem todo problema é MPLS; pode ser L2/L3 no acesso/CE.",
+    "difficulty": "medium",
+    "tags": [
+      "ce"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Qual item define quais rotas um PE exporta para outros PEs em uma VRF?",
+    "options": [
+      "OSPF cost",
+      "Export RT (route target) e policy",
+      "TTL",
+      "MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Export RT + política determinam o que vai para MP-BGP.",
+    "difficulty": "medium",
+    "tags": [
+      "rt"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Uma forma comum de implementar Internet em L3VPN é:",
+    "options": [
+      "Não usar default",
+      "VRF recebe default (ou full table VRF) de um PE de Internet via RT",
+      "Trocar SFP",
+      "Habilitar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Internet VRF pode ser centralizada com RTs e default.",
+    "difficulty": "hard",
+    "tags": [
+      "internet-vrf"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "TTL propagation em MPLS, quando habilitado, faz com que:",
+    "options": [
+      "Hops do core fiquem invisíveis sempre",
+      "Traceroute possa mostrar hops do core (dependendo do cenário)",
+      "BGP caia",
+      "GPON melhor"
+    ],
+    "correctIndex": 1,
+    "explanation": "Com propagation, TTL pode ser copiado e revelar hops; sem, core fica mais oculto.",
+    "difficulty": "expert",
+    "tags": [
+      "ttl"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "LOSi/LOFi (alarmes) em GPON geralmente apontam para:",
+    "options": [
+      "Problemas de camada física/óptica",
+      "Problemas de LOCAL_PREF",
+      "Problemas de STP",
+      "Problemas de RD"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alarmes de LOS/LOF estão ligados a sinal óptico e sincronismo.",
+    "difficulty": "medium",
+    "tags": [
+      "alarms"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Ao medir potência óptica, o fator mais útil operacionalmente é:",
+    "options": [
+      "Valor único sem contexto",
+      "Tendência (trend) + correlação com quedas/horários",
+      "Somente o TX da OLT",
+      "Somente o Wi‑Fi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tendência e correlação ajudam a detectar degradação antes da falha.",
+    "difficulty": "medium",
+    "tags": [
+      "trend"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Uma dobra acentuada no drop pode causar:",
+    "options": [
+      "Aumento de potência RX",
+      "Aumento de atenuação e intermitência",
+      "Melhora do ping",
+      "Mudança de RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Curvatura excessiva aumenta atenuação e pode causar perda/intermitência.",
+    "difficulty": "easy",
+    "tags": [
+      "bend"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Se uma ONU/ONT não autentica na OLT após troca, verifique primeiro:",
+    "options": [
+      "AS_PATH",
+      "Serial/LOID e provisionamento na OLT",
+      "MTU",
+      "STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Provisionamento/identidade da ONT é crítico para registro.",
+    "difficulty": "medium",
+    "tags": [
+      "provision"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Qual situação sugere problema de energia no site/POP ao invés de fibra?",
+    "options": [
+      "Somente um cliente cai",
+      "Múltiplos equipamentos/links caem simultaneamente e voltam com padrão",
+      "Apenas ping grande falha",
+      "MAC flapping"
+    ],
+    "correctIndex": 1,
+    "explanation": "Quedas simultâneas de vários elementos sugerem energia/ambiente.",
+    "difficulty": "medium",
+    "tags": [
+      "power"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Em um trunk, 'allowed VLANs' define:",
+    "options": [
+      "Quais VLANs podem atravessar o trunk",
+      "Quais ASNs podem atravessar",
+      "Quais labels MPLS atravessam",
+      "Quais usuários podem usar SFTP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Allowed VLANs controla VLANs permitidas no trunk.",
+    "difficulty": "easy",
+    "tags": [
+      "allowed"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Uma forma comum de reduzir risco de loops em access é:",
+    "options": [
+      "Desativar STP",
+      "PortFast + BPDU Guard em portas de usuário",
+      "Aumentar MTU",
+      "Trocar RT"
+    ],
+    "correctIndex": 1,
+    "explanation": "PortFast acelera; BPDU Guard protege contra loops/bridges indevidas.",
+    "difficulty": "hard",
+    "tags": [
+      "portfast"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Longest Prefix Match significa que o roteador escolhe:",
+    "options": [
+      "A rota com menor custo sempre",
+      "O prefixo mais específico que casa com o destino",
+      "A rota com maior MTU",
+      "A rota com maior AS_PATH"
+    ],
+    "correctIndex": 1,
+    "explanation": "Encaminhamento é por especificidade de prefixo.",
+    "difficulty": "easy",
+    "tags": [
+      "lpm"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "NAT pode atrapalhar protocolos que embutem IP/porta no payload (ex.: alguns VPNs) porque:",
+    "options": [
+      "Aumenta potência RX",
+      "Altera cabeçalhos e pode exigir ALG/NAT-T",
+      "Muda STP root",
+      "Troca labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "NAT altera endereços/portas; alguns protocolos precisam de NAT-T/encapsulamento.",
+    "difficulty": "hard",
+    "tags": [
+      "nat"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "Se um host só alcança destinos fora da rede local quando gateway está errado, o problema é:",
+    "options": [
+      "DNS",
+      "Default gateway incorreto",
+      "BGP down",
+      "OSPF area mismatch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sem gateway correto, tráfego para fora da subrede não sai.",
+    "difficulty": "easy",
+    "tags": [
+      "gateway"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Após ativar LACP, um dos links do bundle passa tráfego e o outro não. Suspeita comum:",
+    "options": [
+      "Config inconsistente (VLAN/MTU/speed) entre membros",
+      "RPKI inválido",
+      "RD errado",
+      "Split GPON"
+    ],
+    "correctIndex": 0,
+    "explanation": "LACP/port-channel exige consistência; mismatch causa bloqueio/uso parcial.",
+    "difficulty": "medium",
+    "tags": [
+      "lacp"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Você vê muitos drops de output em interface de borda. Isso normalmente aponta para:",
+    "options": [
+      "Congestão/queue cheia ou shaping/policing",
+      "DOM baixo",
+      "STP loop",
+      "OSPF auth"
+    ],
+    "correctIndex": 0,
+    "explanation": "Drops de saída indicam congestão ou políticas de rate-limit.",
+    "difficulty": "medium",
+    "tags": [
+      "qos"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Cliente em L3VPN alcança o gateway do PE mas não alcança rede remota. Um passo inicial é:",
+    "options": [
+      "Ver se prefixo remoto está na VRF e se RTs estão corretos",
+      "Trocar SFP",
+      "Trocar MTU para 9000",
+      "Trocar STP root"
+    ],
+    "correctIndex": 0,
+    "explanation": "Primeiro valide control-plane da VRF (rotas/RT).",
+    "difficulty": "medium",
+    "tags": [
+      "l3vpn"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Traceroute para um destino para no core, mas ping funciona. Isso pode ser:",
+    "options": [
+      "Normal: ICMP TTL Exceeded filtrado/limitado",
+      "Sempre falha real",
+      "Sempre MTU",
+      "Sempre ARP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Traceroute depende de ICMP/TTL; filtros podem bloquear respostas sem afetar tráfego.",
+    "difficulty": "hard",
+    "tags": [
+      "icmp"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Um link óptico cai só quando chove. Uma hipótese realista é:",
+    "options": [
+      "Problema em conector/caixa externa/umidade causando variação de atenuação",
+      "LOCAL_PREF baixo",
+      "OSPF LSA",
+      "STP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Condições ambientais podem afetar emendas/caixas e causar intermitência.",
+    "difficulty": "medium",
+    "tags": [
+      "field"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "BGP com cliente derruba o roteador quando ele anuncia full table por engano. O guardrail que evitaria isso é:",
+    "options": [
+      "BPDU Guard",
+      "Max-prefix + filtros de prefixo",
+      "MTU-ignore",
+      "Chroot"
+    ],
+    "correctIndex": 1,
+    "explanation": "Max-prefix e filtros evitam overload por tabela inesperada.",
+    "difficulty": "easy",
+    "tags": [
+      "maxprefix"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "OSPF adjacência cai logo após formar Full. Um motivo comum é:",
+    "options": [
+      "Dead timer expirando por perda de Hellos (congestão/CPU)",
+      "RD errado",
+      "Split GPON",
+      "AS_PATH"
+    ],
+    "correctIndex": 0,
+    "explanation": "Perda de hellos após Full pode derrubar vizinhança; ver CPU/queue.",
+    "difficulty": "hard",
+    "tags": [
+      "ospf"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Cliente reclama de perda em aplicações sensíveis, mas ping é ok. Um teste mais aderente é:",
+    "options": [
+      "Teste de throughput/UDP com jitter (ex.: iperf) e verificação de queues",
+      "Trocar SFP",
+      "Trocar RD",
+      "Trocar STP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ping não mede jitter/perda de UDP; para voz/vídeo, teste jitter/udp/queues.",
+    "difficulty": "medium",
+    "tags": [
+      "performance"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Em GPON, se potência está boa mas o cliente cai ao mudar canal Wi‑Fi, isso indica:",
+    "options": [
+      "Problema na LAN/Wi‑Fi do cliente, não na fibra",
+      "Problema na OLT",
+      "BGP leak",
+      "OSPF stub"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nem todo incidente é rede de acesso; diferenciar LAN vs ODN economiza tempo.",
+    "difficulty": "easy",
+    "tags": [
+      "scope"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Ao investigar incidentes, registrar 'linha do tempo' ajuda porque:",
+    "options": [
+      "É burocracia",
+      "Correlaciona mudanças/alertas/sintomas e reduz achismo",
+      "Aumenta potência RX",
+      "Troca labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Timeline conecta eventos e acelera RCA.",
+    "difficulty": "easy",
+    "tags": [
+      "rca"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Se um prefixo específico fica 'blackholed' só para um upstream, uma hipótese é:",
+    "options": [
+      "Community de blackhole aplicada por engano ou filtro do upstream",
+      "MTU baixa",
+      "STP loop",
+      "DOM alto"
+    ],
+    "correctIndex": 0,
+    "explanation": "Communities podem acionar políticas como blackhole; ver policy.",
+    "difficulty": "hard",
+    "tags": [
+      "community"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Se a rota existe mas tráfego não sai, uma checagem crítica é:",
+    "options": [
+      "FIB/CEF/forwarding e ARP/ND do next-hop",
+      "RD/RT",
+      "Split",
+      "Portfast"
+    ],
+    "correctIndex": 0,
+    "explanation": "RIB sem FIB ou next-hop resolvido causa 'rota existe mas não encaminha'.",
+    "difficulty": "hard",
+    "tags": [
+      "fib"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Se o enlace físico está estável, mas há perda apenas em um sentido, isso sugere:",
+    "options": [
+      "Problema de unidirecionalidade/assimetria (RX/TX, duplex, fibra)",
+      "Sempre DNS",
+      "Sempre BGP",
+      "Sempre STP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Perda unilateral pode ser problema físico/sentido ou política/assimetria.",
+    "difficulty": "medium",
+    "tags": [
+      "one-way"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Em MPLS, tráfego para um PE remoto falha, mas ping IP para o loopback do PE remoto funciona. Um passo é:",
+    "options": [
+      "Verificar LFIB/labels para aquele FEC e LDP state",
+      "Trocar VLAN nativa",
+      "Trocar RPKI",
+      "Trocar split"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reachability IP não garante encaminhamento MPLS; labels podem estar ausentes/erradas.",
+    "difficulty": "expert",
+    "tags": [
+      "mpls"
+    ]
+  },
+  {
+    "topic": "Troubleshooting",
+    "prompt": "Quando você muda uma política BGP, é recomendado:",
+    "options": [
+      "Aplicar sem validação",
+      "Aplicar, validar contadores/rotas e ter plano de rollback",
+      "Desativar logs",
+      "Trocar MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mudanças de política exigem validação e rollback para reduzir risco.",
+    "difficulty": "easy",
+    "tags": [
+      "change"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Um erro comum ao ativar MPLS em interface é esquecer de:",
+    "options": [
+      "Habilitar IP na interface",
+      "Habilitar MPLS no IGP/core conforme design (e garantir LDP/IGP reachability)",
+      "Trocar DNS",
+      "Trocar STP root"
+    ],
+    "correctIndex": 1,
+    "explanation": "MPLS depende de um conjunto (IGP + LDP) e consistência de habilitação no core.",
+    "difficulty": "medium",
+    "tags": [
+      "enable"
+    ]
+  },
+  {
+    "topic": "MPLS",
+    "prompt": "Se você vê label 'implicit-null', isso se relaciona a:",
+    "options": [
+      "PHP no egress",
+      "STP",
+      "RPKI",
+      "ARP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Implicit-null é usado para indicar remoção de label (PHP) no penúltimo salto.",
+    "difficulty": "hard",
+    "tags": [
+      "php"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Em OSPF, uma interface em 'passive' ainda:",
+    "options": [
+      "Não anuncia nada",
+      "Pode anunciar a rede, mas não forma vizinhança",
+      "Derruba o link",
+      "Troca RD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Passiva impede hellos mas continua anunciando prefixo conforme configuração.",
+    "difficulty": "easy",
+    "tags": [
+      "passive"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Se você redistribui rotas para OSPF, uma boa prática é:",
+    "options": [
+      "Redistribuir tudo sem filtro",
+      "Filtrar/limitar e definir métricas/tags para controle",
+      "Desativar LSDB",
+      "Aumentar MTU"
+    ],
+    "correctIndex": 1,
+    "explanation": "Redistribuição sem controle aumenta risco de loops e instabilidade.",
+    "difficulty": "hard",
+    "tags": [
+      "redistribution"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Ao receber uma rota com AS_PATH muito longo e inesperado, uma ação de segurança é:",
+    "options": [
+      "Aceitar sem questionar",
+      "Aplicar filtros de AS_PATH e monitorar; pode indicar leak/rota subótima",
+      "Trocar MTU",
+      "Trocar SFP"
+    ],
+    "correctIndex": 1,
+    "explanation": "AS_PATH filters e monitoramento ajudam a evitar rotas indevidas/subótimas.",
+    "difficulty": "hard",
+    "tags": [
+      "aspath"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "BFD é usado em conjunto com BGP para:",
+    "options": [
+      "Aumentar throughput",
+      "Detectar falhas rapidamente no plano de dados e acelerar queda de sessão",
+      "Trocar RT",
+      "Evitar loops STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "BFD detecta falha rapidamente e pode derrubar sessão antes do holdtime.",
+    "difficulty": "hard",
+    "tags": [
+      "bfd"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Se um peer anuncia prefixos privados (RFC1918) por engano, o correto é:",
+    "options": [
+      "Aceitar e propagar",
+      "Filtrar na borda para não vazar e notificar o peer",
+      "Aumentar LOCAL_PREF",
+      "Habilitar STP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prefixos privados não devem ser propagados na Internet; filtros evitam vazamento.",
+    "difficulty": "easy",
+    "tags": [
+      "filters"
+    ]
+  },
+  {
+    "topic": "Backbone",
+    "prompt": "Em redes de provedor, uma prática para simplificar o core é:",
+    "options": [
+      "Colocar NAT no core",
+      "Manter serviços na borda (PE) e core como transporte",
+      "Rodar DHCP no core",
+      "Evitar IGP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arquitetura 'core simples' melhora escala e operação.",
+    "difficulty": "easy",
+    "tags": [
+      "design"
+    ]
+  },
+  {
+    "topic": "Integração",
+    "prompt": "Ao integrar uma rede cliente via BGP, o que você define para limitar o que ele pode anunciar?",
+    "options": [
+      "STP priority",
+      "Prefix-list/route-policy e max-prefix",
+      "DOM thresholds",
+      "MTU-ignore"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limites e filtros protegem contra anúncios indevidos.",
+    "difficulty": "easy",
+    "tags": [
+      "customer"
+    ]
+  },
+  {
+    "topic": "Integração",
+    "prompt": "Em uma VPN corporativa com múltiplas filiais, o desafio clássico de RFC1918 sobreposto é:",
+    "options": [
+      "Mais banda",
+      "Conflito de endereços que impede roteamento correto",
+      "Mais potência RX",
+      "Mais labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sobreposição de endereços exige NAT/renumeração/VRF separada.",
+    "difficulty": "medium",
+    "tags": [
+      "rfc1918"
+    ]
+  },
+  {
+    "topic": "Switching",
+    "prompt": "Uma razão para usar 'root guard' é:",
+    "options": [
+      "Aumentar throughput",
+      "Impedir que um switch não autorizado vire root do STP",
+      "Trocar labels",
+      "Evitar PMTUD"
+    ],
+    "correctIndex": 1,
+    "explanation": "Root guard protege a topologia STP de mudanças indevidas.",
+    "difficulty": "hard",
+    "tags": [
+      "stp"
+    ]
+  },
+  {
+    "topic": "TCP/IP",
+    "prompt": "ICMP é importante para operação porque:",
+    "options": [
+      "É inútil",
+      "Suporta diagnóstico e PMTUD (não deve ser bloqueado totalmente)",
+      "Substitui BGP",
+      "Criptografa tráfego"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bloquear ICMP indiscriminadamente quebra PMTUD e troubleshooting.",
+    "difficulty": "medium",
+    "tags": [
+      "icmp"
+    ]
+  },
+  {
+    "topic": "Security",
+    "prompt": "CoPP/CPPr geralmente atua em:",
+    "options": [
+      "Data-plane apenas",
+      "Control-plane (proteger CPU do roteador)",
+      "Camada física",
+      "Aplicação"
+    ],
+    "correctIndex": 1,
+    "explanation": "CoPP protege a CPU limitando tráfego para control-plane.",
+    "difficulty": "hard",
+    "tags": [
+      "copp"
+    ]
+  },
+  {
+    "topic": "GPON",
+    "prompt": "Adicionar um conector/emenda extra no caminho geralmente:",
+    "options": [
+      "Diminui atenuação",
+      "Aumenta atenuação e risco de intermitência",
+      "Melhora ping",
+      "Muda RT"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cada elemento adiciona perda e pontos de falha.",
+    "difficulty": "easy",
+    "tags": [
+      "loss"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Se um cliente precisa de duas VRFs (produção e gestão), uma prática é:",
+    "options": [
+      "Usar mesma VRF",
+      "Criar VRFs separadas com RTs distintos",
+      "Trocar MTU",
+      "Trocar SFP"
+    ],
+    "correctIndex": 1,
+    "explanation": "VRFs separadas isolam tráfego e políticas.",
+    "difficulty": "medium",
+    "tags": [
+      "segmentation"
+    ]
+  },
+  {
+    "topic": "MPLS L3VPN",
+    "prompt": "Em geral, RD precisa ser único:",
+    "options": [
+      "Globalmente por VRF/prefixo dentro do domínio MP-BGP",
+      "Somente por switch",
+      "Somente por ONT",
+      "Somente por VLAN"
+    ],
+    "correctIndex": 0,
+    "explanation": "RD deve garantir unicidade de VPN routes no domínio.",
+    "difficulty": "hard",
+    "tags": [
+      "rd"
+    ]
+  },
+  {
+    "topic": "OSPF",
+    "prompt": "Uma forma de reduzir LSAs e churn em borda é:",
+    "options": [
+      "Redistribuir tudo",
+      "Sumarizar e usar áreas/stub quando adequado",
+      "Desativar OSPF",
+      "Trocar SFP"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hierarquia e sumarização reduzem carga e instabilidade.",
+    "difficulty": "hard",
+    "tags": [
+      "scale"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "'Prefix hijack' é quando:",
+    "options": [
+      "Um switch vira root",
+      "Um AS anuncia prefixo que não deveria (ou com origem errada)",
+      "MTU baixa",
+      "LDP cai"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hijack pode ser acidental ou malicioso; RPKI ajuda a mitigar.",
+    "difficulty": "hard",
+    "tags": [
+      "security"
+    ]
+  },
+  {
+    "topic": "BGP",
+    "prompt": "Uma diferença útil entre eBGP e iBGP é que eBGP normalmente:",
+    "options": [
+      "Não usa TCP",
+      "Permite troca entre AS e costuma ter TTL=1 por default (adjacente)",
+      "Exige DR/BDR",
+      "Usa labels"
+    ],
+    "correctIndex": 1,
+    "explanation": "eBGP conecta AS diferentes; TTL 1 é comum para adjacência direta.",
+    "difficulty": "medium",
+    "tags": [
+      "ebgp"
+    ]
+  }
+]

@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Paleta V3 — minimalista
+  - Tema escuro: preto + dourado (alto contraste, look premium)
+  - Tema claro: branco/acinzentado + dourado (minimal)
+*/
+:root {
+  /* Dark (default) */
+  --bg: 0 0% 6%;
+  --card: 0 0% 10%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 72%;
+  --line: 0 0% 18%;
+
+  /* Gold accent */
+  --accent: 43 74% 52%;     /* dourado */
+  --accent2: 36 82% 56%;    /* dourado quente */
+
+  --good: 145 62% 45%;
+  --bad: 356 80% 60%;
+  --warn: 38 92% 56%;
+
+  --focus: 43 74% 52%;
+}
+
+html[data-theme='light'] {
+  /* Light */
+  --bg: 0 0% 99%;
+  --card: 0 0% 100%;
+  --text: 0 0% 10%;
+  --muted: 0 0% 40%;
+  --line: 0 0% 88%;
+
+  --accent: 43 74% 42%;
+  --accent2: 36 82% 40%;
+
+  --good: 142 70% 32%;
+  --bad: 356 78% 45%;
+  --warn: 38 92% 44%;
+
+  --focus: 43 74% 42%;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  @apply bg-bg text-text antialiased;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+
+/* Background V5: premium contínuo (sem “cortes” no degradê) */
+.telecom-bg {
+  position: relative;
+  isolation: isolate;
+  background: hsl(var(--bg));
+}
+
+
+/* Camada de gradientes (fixa, não depende da altura do conteúdo) */
+.telecom-bg::before {
+  /* Mais “Alura/Docs”: limpo, sem grade, só um leve brilho no topo */
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(900px 520px at 50% -10%, hsla(var(--accent) / 0.08), transparent 60%),
+    linear-gradient(180deg, hsla(var(--bg) / 1) 0%, hsla(var(--bg) / 1) 100%);
+}
+
+.telecom-bg::after { content: none; }
+
+
+/* Foco visível e forte (teclado) */
+:focus-visible {
+  outline: 3px solid hsl(var(--focus));
+  outline-offset: 2px;
+}
+
+/* Acessibilidade: reduz animações se o usuário preferir */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tipografia de leitura */
+.prose {
+  @apply leading-8 text-[15px] md:text-[16px];
+}
+
+/* Tipografia de estudos (Notion/GitBook + curso) */
+.study-prose {
+  /* largura ideal de leitura ~70–80 caracteres */
+  max-width: 78ch;
+}
+
+.study-prose {
+  @apply leading-8 text-[15px] md:text-[16px];
+}
+
+.study-prose h2 {
+  @apply mt-8 text-[22px] md:text-[26px] font-extrabold tracking-tight text-text;
+}
+
+.study-prose h3 {
+  @apply mt-6 text-[16px] md:text-[18px] font-extrabold text-text;
+}
+
+.study-prose p {
+  @apply text-muted;
+}
+
+.study-prose ul {
+  @apply my-4 ml-6 list-disc space-y-2 text-muted;
+}
+
+.study-prose ol {
+  @apply my-4 ml-6 list-decimal space-y-2 text-muted;
+}
+
+.study-prose hr {
+  @apply my-8 border-line/40;
+}
+
+.study-prose a {
+  @apply underline underline-offset-4 text-text hover:opacity-80;
+}
+
+.study-prose pre {
+  @apply rounded-2xl border border-line/40 bg-bg/30 p-4 text-sm leading-6;
+}
+
+.study-prose code {
+  @apply rounded-md bg-bg/30 px-1.5 py-0.5 text-[0.95em];
+}
+
+/* Pequenos utilitários */
+.glass {
+  background: hsla(var(--card) / 0.55);
+  backdrop-filter: blur(10px);
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

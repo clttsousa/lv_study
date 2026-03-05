@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0b0c"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <radialGradient id="r" cx="25%" cy="15%" r="65%">
+      <stop offset="0" stop-color="#c2a24d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c2a24d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g)"/>
+  <rect width="1200" height="750" fill="url(#r)"/>
+  <g fill="none" stroke="#2a2a2e" stroke-width="1" opacity="0.55">
+    <path d="M0 80 H1200"/><path d="M0 160 H1200"/><path d="M0 240 H1200"/><path d="M0 320 H1200"/><path d="M0 400 H1200"/><path d="M0 480 H1200"/><path d="M0 560 H1200"/><path d="M0 640 H1200"/><path d="M0 720 H1200"/>
+    <path d="M120 0 V750"/><path d="M240 0 V750"/><path d="M360 0 V750"/><path d="M480 0 V750"/><path d="M600 0 V750"/><path d="M720 0 V750"/><path d="M840 0 V750"/><path d="M960 0 V750"/><path d="M1080 0 V750"/><path d="M1200 0 V750"/>
+  </g>
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto" fill="#f5f5f6">
+    <text x="72" y="110" font-size="44" font-weight="800">Backbone — como a rede 'segura tudo'</text>
+    <text x="72" y="154" font-size="18" fill="#8e8e93">Curso interno • linguagem didática • exemplos operacionais</text>
+  </g>
+  <g font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" fill="#d8bb6f">
+    <text x="72" y="220">core • borda • POP • redundância</text><text x="72" y="254">IGP + MPLS + BGP (visão de conjunto)</text><text x="72" y="288">incidentes: fibra • saturação • flaps</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Question {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  topic        String
+  prompt       String
+  optionsJson  String   // JSON array of strings
+  correctIndex Int
+  explanation  String
+  difficulty   String   @default("medium")
+  tagsJson     String   @default("[]")
+  createdAt    DateTime @default(now())
+
+  @@index([topic])
+  @@index([difficulty])
+  @@index([createdAt])
+}
+
+model Attempt {
+  id          String   @id @default(cuid())
+  mode        String   @default("practice") // practice | exam | reviewWrong
+  topic       String?  // optional filter used for the attempt
+  score       Int      // number correct
+  total       Int
+  durationMs  Int      @default(0)
+  answersJson String   // JSON array of {questionId, chosenIndex, correctIndex, isCorrect}
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([mode])
+  @@index([topic])
+}
